@@ -43,6 +43,12 @@ plt.tight_layout()
 plt.savefig("charts/q2_monthly_trend.png")
 plt.show()
 
+avg_month = monthly["revenue"].mean()
+peak_month = monthly["revenue"].max()
+print("Average month:", avg_month)
+print("Peak month:", peak_month)
+print("Percent above average:", (peak_month - avg_month) / avg_month * 100)
+
 print("---Exercise 3---")
 
 print("Median order size:", df["revenue"].median())
@@ -86,7 +92,29 @@ plt.title("Total Revenue by Region (Seaborn)")
 plt.xlabel("Region")
 plt.ylabel("Revenue ($)")
 plt.tight_layout()
-plt.savefig("charts/q5_seaborn.png", dpi =150)
 plt.show()
 #Difference from matplotlib = I observed that it is a lot easier to enter the info, you just put "data =" or "x =". To me, this is a lot simpler.
 
+print("---Exercise 6---")
+
+region_stats = df.groupby("region").agg({"revenue": "sum", "order_id": "count"}).reset_index()
+region_stats["aov"] = region_stats["revenue"] / region_stats["order_id"]
+print(region_stats.sort_values("aov", ascending=False))
+
+#Most orders: South
+#Highest aov: North
+
+#NOT WORKING IN JUPYTER, so not going to do exercist 7
+
+#Reflection
+
+#Look at each of your four charts. If someone who had never seen this dataset looked at them for 10 seconds, could they state the key finding? If not, what needs to change — the chart type, the labels, or the title?
+#If someone who has never seen these datasets before was given them, I think they'd be able to state the key finding. 
+#Each dataset was sorted in a specific way that made the key finding stick out like a sore thumb. Whether that be the descending order or the peaks in a line at certain months
+
+#The capstone requires you to state your findings as numbers with context: "Region X drove $Y in revenue, which is Z% above the average." Practice writing that sentence for each of your three required charts.
+#South drove $596,256 in revenue, which is about 28% above the average region.
+#December drove $199,684 in revenue, which is around 26.5% above the average.
+
+#This lab is the capstone dress rehearsal. What felt difficult or unclear? Note it now — the capstone is a longer version of exactly this workflow, and Module 16 gives you dedicated time to finish.
+#The only thing that sort of confused me was the seaborn section because I was not familiar with it. Everything else made sense to me.
