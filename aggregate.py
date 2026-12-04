@@ -60,3 +60,33 @@ plt.show()
 #The Distribution is right skewed, meaning the business analyst should choose the median, which is less affected by outlying numbers.
 
 print("---Exercise 4---")
+
+#Question: How does Electronics revenue vary by month?
+#Line chart will best show the monthly trend similar to previous exercise
+
+electronics = df[df["product_category"] == "Electronics"]
+elec_monthly = electronics.groupby("month")["revenue"].sum().reset_index().sort_values("month")
+print(elec_monthly)
+
+plt.figure(figsize=(10,5))
+plt.plot(elec_monthly["month"], elec_monthly["revenue"], marker = "o", color = "#006747")
+plt.title("Monthly Electronics Revenue")
+plt.xlabel("Month")
+plt.ylabel("Revenue ($)")
+plt.xticks(elec_monthly["month"])
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.show()
+
+print("---Exercise 5---")
+import seaborn as sns
+plt.figure(figsize=(10,5))
+sns.barplot(data= by_region, x ="region", y = "revenue", color = "#006747")
+plt.title("Total Revenue by Region (Seaborn)")
+plt.xlabel("Region")
+plt.ylabel("Revenue ($)")
+plt.tight_layout()
+plt.savefig("charts/q5_seaborn.png", dpi =150)
+plt.show()
+#Difference from matplotlib = I observed that it is a lot easier to enter the info, you just put "data =" or "x =". To me, this is a lot simpler.
+
