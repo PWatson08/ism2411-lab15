@@ -45,3 +45,18 @@ plt.show()
 
 print("---Exercise 3---")
 
+print("Median order size:", df["revenue"].median())
+print("Mean order size:", df["revenue"].mean())
+
+plt.figure(figsize=(10,5))
+plt.hist(df["revenue"], bins=20, color ="#006747", edgecolor="white")
+plt.title('Distribution of Order Size')
+plt.xlabel('Order Revenue ($)')
+plt.ylabel('Number of Orders')
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png")
+plt.show()
+
+#The Distribution is right skewed, meaning the business analyst should choose the median, which is less affected by outlying numbers.
+
+print("---Exercise 4---")
